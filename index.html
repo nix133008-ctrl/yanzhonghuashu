@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岩中花 | 她在岩石缝隙里，静静绽放</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --stone-900: #1a1a18;
+            --stone-800: #2d2c2a;
+            --stone-700: #454440;
+            --stone-600: #5f5d58;
+            --stone-500: #7a776f;
+            --stone-400: #9a968c;
+            --stone-300: #c4bfb2;
+            --stone-200: #e5e0d8;
+            --stone-100: #f5f3ef;
+            --cream: #faf8f4;
+            --botanical: #4a5240;
+            --botanical-light: #6b7a5e;
+            --terracotta: #b85c38;
+            --terracotta-light: #d4846a;
+            --bloom: #c9a87c;
+            --bloom-light: #e8d9c0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--cream);
+            color: var(--stone-800);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Grain texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(250, 248, 244, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 1px 0 var(--stone-200);
+        }
+
+        .logo {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--stone-900);
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--stone-600);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--stone-900);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8rem 3rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(175deg, var(--stone-100) 0%, var(--cream) 60%, var(--bloom-light) 100%);
+        }
+
+        .hero-texture {
+            position: absolute;
+            inset: 0;
+            opacity: 0.4;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23454540' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--botanical);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            color: var(--stone-900);
+            letter-spacing: 0.1em;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--stone-500);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease 0.6s forwards;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--terracotta);
+            margin: 0 auto 3rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.8s forwards;
+        }
+
+        .hero-quote {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--stone-600);
+            max-width: 500px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 1s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 1.2s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--stone-400);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--stone-400), transparent);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* Article List Section */
+        .articles-section {
+            padding: 8rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--stone-900);
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .article-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .article-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.15);
+        }
+
+        .article-card:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        .article-card:nth-child(3) {
+            transition-delay: 0.2s;
+        }
+
+        .card-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--stone-800) 0%, var(--botanical) 100%);
+            opacity: 0.9;
+        }
+
+        .card-image-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .card-episode {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            color: var(--bloom-light);
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .card-intro {
+            font-size: 0.9rem;
+            color: var(--stone-600);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.35rem 0.75rem;
+            border-radius: 2px;
+            background: var(--stone-100);
+            color: var(--stone-600);
+        }
+
+        .tag.highlight {
+            background: var(--bloom-light);
+            color: var(--botanical);
+        }
+
+        .card-meta-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--stone-100);
+        }
+
+        .card-category {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--terracotta);
+            text-transform: uppercase;
+        }
+
+        .card-motif {
+            font-size: 0.65rem;
+            color: var(--stone-500);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--stone-200);
+        }
+
+        .card-meta {
+            font-size: 0.75rem;
+            color: var(--stone-400);
+        }
+
+        .card-cta {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--terracotta);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: gap 0.3s;
+        }
+
+        .article-card:hover .card-cta {
+            gap: 0.6rem;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+            padding: 1.5rem 2rem;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .filter-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--stone-500);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-tag {
+            font-size: 0.7rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            background: var(--stone-100);
+            color: var(--stone-600);
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 1px solid transparent;
+        }
+
+        .filter-tag:hover {
+            background: var(--stone-200);
+        }
+
+        .filter-tag.active {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .filter-reset {
+            margin-left: auto;
+            font-size: 0.7rem;
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--stone-300);
+            background: transparent;
+            color: var(--stone-500);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .filter-reset:hover {
+            border-color: var(--terracotta);
+            color: var(--terracotta);
+        }
+
+        .filter-count {
+            font-size: 0.7rem;
+            color: var(--stone-400);
+            margin-left: auto;
+        }
+
+        /* Article Detail View */
+        .article-detail {
+            display: none;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .article-detail.active {
+            display: block;
+        }
+
+        .detail-header {
+            padding: 6rem 3rem 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--stone-100) 0%, var(--cream) 100%);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--stone-500);
+            text-decoration: none;
+            cursor: pointer;
+            margin-bottom: 3rem;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--stone-900);
+        }
+
+        .detail-episode {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            color: var(--botanical);
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--stone-900);
+            line-height: 1.3;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+        }
+
+        .detail-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-category {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            color: var(--terracotta);
+            text-transform: uppercase;
+        }
+
+        .detail-motif {
+            font-size: 0.7rem;
+            color: var(--stone-500);
+        }
+
+        .detail-intro {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--stone-600);
+            max-width: 750px;
+            margin: 0 auto 3rem;
+            line-height: 1.9;
+            padding: 1.5rem 2rem;
+            background: white;
+            border-radius: 4px;
+            border-left: 3px solid var(--terracotta);
+        }
+
+        .detail-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 3rem 6rem;
+        }
+
+        .content-section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .content-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--stone-800);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--stone-200);
+        }
+
+        .section-content {
+            font-size: 1rem;
+            line-height: 2;
+            color: var(--stone-700);
+        }
+
+        .section-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Appendix Section */
+        .appendix {
+            background: var(--stone-100);
+            padding: 4rem 3rem;
+            margin-top: 4rem;
+        }
+
+        .appendix-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .appendix-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--stone-500);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .appendix-block {
+            background: white;
+            padding: 2rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            width: 100%;
+            box-sizing: border-box;
+            overflow-wrap: break-word;
+        }
+
+        .appendix-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--stone-800);
+            margin-bottom: 1rem;
+        }
+
+        .appendix-content {
+            font-size: 0.95rem;
+            color: var(--stone-600);
+            line-height: 1.8;
+        }
+
+        .quote-list {
+            list-style: none;
+            word-break: break-word;
+        }
+
+        .quote-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            word-break: break-all;
+            line-height: 1.8;
+            overflow-wrap: break-word;
+        }
+
+        .quote-list li::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            color: var(--terracotta);
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .takeaway {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--stone-700);
+            line-height: 1.8;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--bloom-light) 0%, var(--stone-100) 100%);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .takeaway::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--terracotta);
+        }
+
+        /* Article Navigation */
+        .article-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 2.5rem 3rem;
+            margin: 3rem auto 0;
+            max-width: 800px;
+        }
+
+        .article-nav-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 1.25rem 1.75rem;
+            background: white;
+            border: 1px solid var(--stone-200);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+            min-width: 220px;
+            max-width: 320px;
+        }
+
+        .article-nav-btn:hover {
+            border-color: var(--terracotta);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .article-nav-btn.disabled {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .article-nav-btn.next {
+            text-align: right;
+            margin-left: auto;
+        }
+
+        .article-nav-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--stone-400);
+            text-transform: uppercase;
+        }
+
+        .article-nav-guest {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--stone-800);
+        }
+
+        .article-nav-title {
+            font-size: 0.75rem;
+            color: var(--stone-500);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: var(--stone-900);
+            color: var(--stone-400);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            .articles-section {
+                padding: 4rem 1.5rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-header {
+                padding: 4rem 1.5rem 3rem;
+            }
+
+            .detail-content {
+                padding: 0 1.5rem 4rem;
+            }
+
+            .appendix {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        /* List View */
+        .list-view {
+            display: block;
+        }
+
+        .list-view.hidden {
+            display: none;
+        }
+
+        /* Search */
+        .search-section {
+            margin-bottom: 3rem;
+            padding: 1.5rem 2rem;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 0.95rem;
+            border: 1px solid var(--stone-200);
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .search-input:focus {
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px rgba(184, 92, 56, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--stone-400);
+            font-size: 1rem;
+        }
+
+        .search-clear {
+            font-size: 0.7rem;
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--stone-300);
+            background: transparent;
+            color: var(--stone-500);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .search-clear:hover {
+            border-color: var(--terracotta);
+            color: var(--terracotta);
+        }
+
+        /* Highlight */
+        .highlight-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--stone-300);
+            background: white;
+            color: var(--stone-600);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.25s;
+            white-space: nowrap;
+        }
+
+        .highlight-btn:hover {
+            border-color: var(--bloom);
+            color: var(--botanical);
+        }
+
+        .highlight-btn.active {
+            background: var(--bloom-light);
+            border-color: var(--bloom);
+            color: var(--botanical);
+        }
+
+        .highlight-mark {
+            background: linear-gradient(to bottom, transparent 60%, var(--bloom-light) 60%);
+            padding: 0 2px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .highlight-mark:hover {
+            background: linear-gradient(to bottom, transparent 50%, var(--bloom) 50%);
+        }
+
+        .highlight-mark.removing {
+            background: none;
+        }
+
+        .highlight-toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--stone-800);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            z-index: 1001;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .highlight-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .search-results-count {
+            font-size: 0.75rem;
+            color: var(--stone-500);
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="nav">
+        <a href="#" class="logo" onclick="showListView()">
+            <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- 岩石轮廓 -->
+                <path d="M5 35 L8 28 L12 32 L16 26 L20 30 L24 24 L28 29 L32 25 L35 32 L38 35 Z" fill="var(--stone-400)" opacity="0.6"/>
+                <path d="M8 32 L10 26 L14 28 L18 24 L22 27 L26 22 L30 26 L33 23" stroke="var(--stone-500)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                <!-- 花茎从岩石缝中生长 -->
+                <path d="M20 25 Q20 20 20 15" stroke="var(--botanical)" stroke-width="2" stroke-linecap="round"/>
+                <!-- 两片叶子 -->
+                <path d="M17 22 Q14 20 15 17 Q18 18 20 20" fill="var(--botanical-light)" opacity="0.8"/>
+                <path d="M23 21 Q26 19 25 16 Q22 17 20 19" fill="var(--botanical-light)" opacity="0.8"/>
+                <!-- 花朵 -->
+                <ellipse cx="20" cy="10" rx="4" ry="5" fill="var(--terracotta)"/>
+                <ellipse cx="16" cy="12" rx="3" ry="4" fill="var(--bloom)" transform="rotate(-20 16 12)"/>
+                <ellipse cx="24" cy="12" rx="3" ry="4" fill="var(--bloom)" transform="rotate(20 24 12)"/>
+                <ellipse cx="18" cy="8" rx="2.5" ry="3.5" fill="var(--terracotta-light)" transform="rotate(-10 18 8)"/>
+                <ellipse cx="22" cy="8" rx="2.5" ry="3.5" fill="var(--terracotta-light)" transform="rotate(10 22 8)"/>
+                <!-- 花心 -->
+                <circle cx="20" cy="11" r="2" fill="var(--bloom)"/>
+            </svg>
+            岩中花
+        </a>
+        <ul class="nav-links">
+            <li><a href="#articles">女性故事</a></li>
+            <li><a href="#about">关于</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-texture"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">FLOWERS IN THE ROCK</p>
+            <h1 class="hero-title">岩中花</h1>
+            <p class="hero-desc">在岩石缝隙里静静绽放的花朵，讲述一个人女人如何成为她自己</p>
+            <div class="hero-divider"></div>
+            <p class="hero-quote">“在她人的故事里，遇见了自己<br>
+                换上了柔软的外衣，通向坚定的内心<br>
+                岩石上的花，自深处绽放，吟唱<br>
+                喷涌的岩浆，是心的力量，创造属于她的天堂”</p>
+        </div>
+        <div class="scroll-indicator">
+            <span>向下探索</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Articles List View -->
+    <section class="articles-section list-view" id="articles">
+        <div class="section-header">
+            <p class="section-label">PODCAST TRANSCRIPTS</p>
+            <h2 class="section-title">她们的故事</h2>
+        </div>
+        <div class="search-section">
+            <div class="search-input-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索嘉宾姓名或文章标题..." oninput="handleSearch()">
+            </div>
+            <button class="search-clear" onclick="clearSearch()">清除</button>
+            <span class="search-results-count" id="searchCount"></span>
+        </div>
+        <div class="filter-section" id="filterSection">
+            <div class="filter-group">
+                <span class="filter-label">身份</span>
+                <div class="filter-tags" id="filterCategory"></div>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">母题</span>
+                <div class="filter-tags" id="filterMotif">
+                    <span class="filter-tag" data-type="motif" data-value="爱与自由">爱与自由</span>
+                    <span class="filter-tag" data-type="motif" data-value="创伤与重建">创伤与重建</span>
+                    <span class="filter-tag" data-type="motif" data-value="成长与时间">成长与时间</span>
+                    <span class="filter-tag" data-type="motif" data-value="创作与表达">创作与表达</span>
+                    <span class="filter-tag" data-type="motif" data-value="世俗与生存">世俗与生存</span>
+                    <span class="filter-tag" data-type="motif" data-value="知识与正直">知识与正直</span>
+                    <span class="filter-tag" data-type="motif" data-value="自由与责任">自由与责任</span>
+                    <span class="filter-tag" data-type="motif" data-value="身份与归属">身份与归属</span>
+                </div>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">标签</span>
+                <div class="filter-tags" id="filterTag"></div>
+            </div>
+            <button class="filter-reset" onclick="resetFilters()">重置筛选</button>
+        </div>
+        <div class="articles-grid" id="articlesGrid">
+            <!-- Articles will be dynamically inserted -->
+        </div>
+    </section>
+
+    <!-- Article Detail View -->
+    <article class="article-detail" id="articleDetail">
+        <!-- Content will be dynamically inserted -->
+    </article>
+
+    <!-- Footer -->
+    <footer>
+        <p>岩中花述 | 女性播客访谈转文章</p>
+    </footer>
+
+    <!-- Highlight Toast -->
+    <div class="highlight-toast" id="highlightToast"></div>
+
+    <script src="data.js"></script>
+    <script>
+        // DOM Elements
+        const nav = document.getElementById('nav');
+        const articlesGrid = document.getElementById('articlesGrid');
+        const articleDetail = document.getElementById('articleDetail');
+        const listView = document.getElementById('articles');
+        const hero = document.getElementById('hero');
+
+        // Filter state
+        let activeFilters = {
+            category: null,
+            motif: null,
+            tag: null
+        };
+
+        // Search state
+        let searchQuery = '';
+        let highlightMode = false;
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Initialize filters
+        function initFilters() {
+            // Get unique categories
+            const categories = [...new Set(articles.map(a => a.主分类).filter(Boolean))].sort();
+            const categoryContainer = document.getElementById('filterCategory');
+            categoryContainer.innerHTML = categories.map(cat =>
+                `<span class="filter-tag" data-type="category" data-value="${cat}">${cat}</span>`
+            ).join('');
+
+            // Get unique tags
+            const tags = [...new Set(articles.flatMap(a => a.tags || []))].sort();
+            const tagContainer = document.getElementById('filterTag');
+            tagContainer.innerHTML = tags.map(tag =>
+                `<span class="filter-tag" data-type="tag" data-value="${tag}">找${tag}</span>`
+            ).join('');
+
+            // Add click handlers (motifs are hardcoded in HTML)
+            document.querySelectorAll('.filter-tag').forEach(tag => {
+                tag.addEventListener('click', () => toggleFilter(tag));
+            });
+        }
+
+        // Toggle filter
+        function toggleFilter(tagEl) {
+            const type = tagEl.dataset.type;
+            const value = tagEl.dataset.value;
+            const isActive = tagEl.classList.contains('active');
+
+            // Clear other filters of same type
+            document.querySelectorAll(`.filter-tag[data-type="${type}"]`).forEach(t => t.classList.remove('active'));
+
+            if (!isActive) {
+                tagEl.classList.add('active');
+                activeFilters[type] = value;
+            } else {
+                activeFilters[type] = null;
+            }
+
+            renderFilteredCards();
+        }
+
+        // Reset filters
+        function resetFilters() {
+            activeFilters = { category: null, motif: null, tag: null };
+            document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+            renderFilteredCards();
+        }
+
+        // Search handlers
+        function handleSearch() {
+            searchQuery = document.getElementById('searchInput').value;
+            const count = getFilteredArticles().length;
+            document.getElementById('searchCount').textContent = searchQuery ? `${count} 个结果` : '';
+            renderFilteredCards();
+        }
+
+        function clearSearch() {
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchCount').textContent = '';
+            renderFilteredCards();
+        }
+
+        // Filter articles
+        function getFilteredArticles() {
+            const q = searchQuery.toLowerCase().trim();
+            return articles.filter(article => {
+                if (q && !article.guest.toLowerCase().includes(q) && !article.title.toLowerCase().includes(q)) return false;
+                if (activeFilters.category && article.主分类 !== activeFilters.category) return false;
+                if (activeFilters.motif && !(article.母题 || '').includes(activeFilters.motif)) return false;
+                if (activeFilters.tag && !(article.tags || []).includes(activeFilters.tag)) return false;
+                return true;
+            });
+        }
+
+        // Render filtered cards
+        function renderFilteredCards() {
+            const filtered = getFilteredArticles();
+
+            articlesGrid.innerHTML = filtered.map((article, index) => `
+                <div class="article-card" onclick="showArticleDetailById('${article.id}')" style="animation-delay: ${index * 0.1}s">
+                    <div class="card-image">
+                        <div class="card-image-text">
+                            <span class="card-episode">${article.episode} · ${article.guest}</span>
+                            <h3 class="card-title">${article.title}</h3>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta-row">
+                            <span class="card-category">${article.主分类 || ''}</span>
+                            ${article.母题 ? `<span class="card-motif">${article.母题}</span>` : ''}
+                        </div>
+                        <p class="card-intro">${article.intro}</p>
+                        <div class="card-footer">
+                            <span class="card-cta">阅读全文 →</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Trigger animation on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.article-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Show article detail by ID (for filtered view)
+        function showArticleDetailById(articleId) {
+            const filtered = getFilteredArticles();
+            const article = filtered.find(a => a.id === articleId);
+            if (article) showArticleDetail(article);
+        }
+
+        // Show article detail
+        function showArticleDetail(article) {
+            const filtered = getFilteredArticles();
+            const idx = filtered.findIndex(a => a.id === article.id);
+            const prevArticle = idx > 0 ? filtered[idx - 1] : null;
+            const nextArticle = idx < filtered.length - 1 ? filtered[idx + 1] : null;
+
+            // Build content sections HTML
+            const contentHTML = article.content.map((section, i) => `
+                <div class="content-section" style="transition-delay: ${i * 0.1}s">
+                    <h2 class="section-title">${section.title}</h2>
+                    <div class="section-content">
+                        ${section.text.split('\n\n').map(p => `<p>${p}</p>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Build quotes HTML
+            const quotesHTML = article.appendix.quotes.map(q => `<li>${q}</li>`).join('');
+
+            articleDetail.innerHTML = `
+                <div class="detail-header">
+                    <div class="back-btn" onclick="showListView()">
+                        ← 返回列表
+                    </div>
+                    <button class="highlight-btn ${highlightMode ? 'active' : ''}" id="highlightBtn" onclick="toggleHighlightMode()">
+                        <span>✨</span> 高亮模式
+                    </button>
+                    <p class="detail-episode">${article.episode} · ${article.guest}</p>
+                    <h1 class="detail-title">${article.title}</h1>
+                    <div class="detail-meta-row">
+                        <span class="detail-category">${article.主分类 || ''}</span>
+                        ${article.母题 ? `<span class="detail-motif">${article.母题}</span>` : ''}
+                    </div>
+                    <div class="detail-intro">${article.intro}</div>
+                </div>
+                <div class="detail-content">
+                    ${contentHTML}
+                </div>
+                <div class="appendix">
+                    <div class="appendix-inner">
+                        <p class="appendix-label">篇末附加</p>
+                        <div class="appendix-block">
+                            <h3 class="appendix-title">这篇内容更适合解决什么问题</h3>
+                            <p class="appendix-content">${article.appendix.suitable}</p>
+                        </div>
+                        <div class="appendix-block">
+                            <h3 class="appendix-title">文中最值得回听的3个原话片段</h3>
+                            <ul class="quote-list">
+                                ${quotesHTML}
+                            </ul>
+                        </div>
+                        <div class="appendix-block">
+                            <h3 class="appendix-title">一句话带走</h3>
+                            <div class="takeaway">
+                                ${article.appendix.takeaway}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-nav">
+                    <div class="article-nav-btn prev ${!prevArticle ? 'disabled' : ''}"
+                         ${prevArticle ? `onclick="showArticleDetailById('${prevArticle.id}')"` : ''}>
+                        <span class="article-nav-label">上一篇</span>
+                        ${prevArticle ? `<span class="article-nav-guest">${prevArticle.guest}</span>` : ''}
+                        ${prevArticle ? `<span class="article-nav-title">${prevArticle.title}</span>` : ''}
+                    </div>
+                    <div class="article-nav-btn next ${!nextArticle ? 'disabled' : ''}"
+                         ${nextArticle ? `onclick="showArticleDetailById('${nextArticle.id}')"` : ''}>
+                        <span class="article-nav-label">下一篇</span>
+                        ${nextArticle ? `<span class="article-nav-guest">${nextArticle.guest}</span>` : ''}
+                        ${nextArticle ? `<span class="article-nav-title">${nextArticle.title}</span>` : ''}
+                    </div>
+                </div>
+            `;
+
+            // Hide list view, show detail
+            listView.classList.add('hidden');
+            hero.style.display = 'none';
+            articleDetail.classList.add('active');
+            window.scrollTo(0, 0);
+
+            // Animate content sections
+            setTimeout(() => {
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.add('visible');
+                });
+                makeHighlightable();
+            }, 100);
+        }
+
+        // Show list view
+        function showListView() {
+            articleDetail.classList.remove('active');
+            listView.classList.remove('hidden');
+            hero.style.display = 'flex';
+            window.scrollTo(0, 0);
+            highlightMode = false;
+            document.getElementById('highlightBtn').classList.remove('active');
+        }
+
+        // Highlight mode
+        function toggleHighlightMode() {
+            highlightMode = !highlightMode;
+            document.getElementById('highlightBtn').classList.toggle('active', highlightMode);
+            if (!highlightMode) {
+                document.querySelectorAll('.highlight-mark').forEach(el => {
+                    el.replaceWith(document.createTextNode(el.textContent));
+                });
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('highlightToast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        function makeHighlightable() {
+            document.querySelectorAll('.section-content p').forEach(p => {
+                if (p.dataset.highlightInit) return;
+                p.dataset.highlightInit = '1';
+                p.addEventListener('mouseup', function(e) {
+                    if (!highlightMode) return;
+                    const sel = window.getSelection();
+                    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+                    const range = sel.getRangeAt(0);
+                    if (!p.contains(range.commonAncestorContainer)) return;
+                    const text = sel.toString().trim();
+                    if (!text) return;
+
+                    const mark = document.createElement('mark');
+                    mark.className = 'highlight-mark';
+                    mark.textContent = text;
+                    mark.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        mark.classList.add('removing');
+                        setTimeout(() => {
+                            mark.replaceWith(document.createTextNode(mark.textContent));
+                        }, 200);
+                    });
+                    range.deleteContents();
+                    range.insertNode(mark);
+                    sel.removeAllRanges();
+                    showToast('已高亮 「' + text + '」');
+                });
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initFilters();
+            renderFilteredCards();
+        });
+    </script>
+</body>
+</html>
